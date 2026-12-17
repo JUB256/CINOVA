@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: cinova
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: DATA_DIR
+        value: /app/data
+      - key: SEED_DEMO_USERS
+        value: "false"
+      - key: VITE_DEMO_ACCOUNTS
+        value: "false"
+      - key: APP_URL
+        sync: false
+      - key: TMDB_API_KEY
+        sync: false
+      - key: TMDB_ACCESS_TOKEN
+        sync: false
+      - key: TMDB_LANGUAGE
+        value: en-US
+      - key: AUTO_FEED
+        value: "true"
+      - key: AUTO_FEED_HOURS
+        value: "24"
+    disk:
+      name: cinova-data
+      mountPath: /app/data
+      sizeGB: 1
